@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "pdfkit": "^0.17.2",
+    "qrcode": "^1.5.4"
+  }
+}

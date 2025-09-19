@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Robostaffer – IJs bestellen</title>
+    <meta name="description" content="Bestel gratis ijsjes vanaf je tafel – event webapp" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🍦</text></svg>">
+    <style>
+        :root {
+            /* Tweak these to match your client's homepage */
+            --brand: #2c7be5;
+            /* primary */
+            --brand-2: #1b5fd6;
+            /* darker accent */
+            --bg: #f7f8fb;
+            /* page background */
+            --card: #ffffff;
+            /* card background */
+            --text: #0f172a;
+            /* slate-900 */
+            --muted: #475569;
+            /* slate-600 */
+            --ok: #22c55e;
+            /* green-500 */
+            --danger: #ef4444;
+            /* red-500 */
+            --radius: 18px;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .container {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 16px env(safe-area-inset-right) 24px env(safe-area-inset-left);
+        }
+
+        .hero {
+            margin: 16px 0 24px;
+            border-radius: var(--radius);
+            background: radial-gradient(120% 120% at 100% 0%, var(--brand) 0%, var(--brand-2) 60%, #143f9f 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+        }
+
+        .hero-inner {
+            padding: 28px 22px 26px;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: .95;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(2px);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+            font-size: 20px;
+        }
+
+        h1 {
+            margin: 12px 0 6px;
+            font-size: 24px;
+            line-height: 1.2;
+        }
+
+        .sub {
+            margin: 0;
+            opacity: .9;
+            font-size: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .row+.row {
+            margin-top: 14px;
+        }
+
+        .label {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .qty {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            padding: 6px;
+        }
+
+        .btn-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            border: none;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+            font-size: 20px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .btn-circle:active {
+            transform: translateY(1px);
+        }
+
+        .qty-val {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .cta {
+            margin-top: 18px;
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 16px 18px;
+            font-weight: 700;
+            background: linear-gradient(180deg, var(--brand), var(--brand-2));
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 8px 18px rgba(27, 95, 214, .3);
+        }
+
+        .cta[disabled] {
+            opacity: .6;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .note {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer {
+            margin: 24px 0 12px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .confirm {
+            text-align: center;
+            padding: 36px 16px;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        .check {
+            font-size: 48px;
+            line-height: 1;
+        }
+
+        .warning {
+            color: var(--danger);
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <section class="hero" id="hero">
+            <div class="hero-inner">
+                <div class="logo-row">
+                    <div class="logo" aria-hidden="true">🤖</div>
+                    <div style="font-weight:700; letter-spacing:.2px">robostaffer</div>
+                </div>
+                <h1 id="title">Welkom!</h1>
+                <p class="sub" id="subtitle">Bestel hier je gratis ijsjes voor <strong id="tableLabel">tafel …</strong>.
+                </p>
+            </div>
+        </section>
+
+        <section id="formCard" class="card" role="form" aria-labelledby="productLabel">
+            <div class="row" style="align-items:flex-start">
+                <div>
+                    <div class="label">Product</div>
+                    <div id="productLabel" style="font-size:18px; font-weight:700">Verfrissend waterijsje</div>
+                    <div class="note">Gratis – maximaal 10 per bestelling</div>
+                </div>
+                <div class="qty" aria-label="Kies hoeveelheid">
+                    <button class="btn-circle" id="minus" aria-label="Minder">–</button>
+                    <div class="qty-val" id="qty">1</div>
+                    <button class="btn-circle" id="plus" aria-label="Meer">+</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="label">Tafel</div>
+                <div id="tableDisplay" style="font-weight:700">—</div>
+            </div>
+            <button id="submit" class="cta">Bevestig bestelling</button>
+            <div class="warning" id="warn"></div>
+            <div class="note">Door te bevestigen wordt je bestelling direct naar onze balie gestuurd. 🧊🍦</div>
+        </section>
+
+        <section id="confirmCard" class="confirm" hidden>
+            <div class="check">✅</div>
+            <h2 style="margin:12px 0 4px">Bestelling ontvangen</h2>
+            <p style="margin:0;color:var(--muted)">We maken je ijsjes klaar voor <strong id="confirmTable">tafel
+                    …</strong>.</p>
+            <p style="margin:12px 0 0; font-size:14px; color:var(--muted)">Bestel-ID: <code id="orderId"></code></p>
+            <button class="cta" style="margin-top:18px" id="newOrder">Nog een bestelling plaatsen</button>
+        </section>
+
+        <p class="footer">© <span id="year"></span> robostaffer – event service</p>
+    </div>
+
+    <script>
+        // === CONFIG – set these before deploying ===
+        const WEBHOOK_URL = "https://n8n-fly-frosty-field-7452.fly.dev/webhook/99ae613a-7a32-437f-8da1-2a966abbdc1b"; // n8n Webhook (POST)
+        const PRODUCT_NAME = "Verfrissend waterijsje"; // Display + payload
+        const MAX_QTY = 10; // soft cap per order
+
+        // Utility: robust UUID
+        function uid() { return (crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now(); }
+
+        // Read table from URL (?t=Table%2010 or ?table=10)
+        const params = new URLSearchParams(location.search);
+        const table = params.get('t') || params.get('table') || params.get('taf') || '';
+        const tableLabel = table ? (decodeURIComponent(table)) : 'onbekende tafel';
+
+        // DOM refs
+        const qtyEl = document.getElementById('qty');
+        const minusBtn = document.getElementById('minus');
+        const plusBtn = document.getElementById('plus');
+        const submitBtn = document.getElementById('submit');
+        const warn = document.getElementById('warn');
+        const tableDisplay = document.getElementById('tableDisplay');
+        const tableLabelEl = document.getElementById('tableLabel');
+        const confirmCard = document.getElementById('confirmCard');
+        const formCard = document.getElementById('formCard');
+        const confirmTable = document.getElementById('confirmTable');
+        const orderIdEl = document.getElementById('orderId');
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+        tableDisplay.textContent = tableLabel;
+        tableLabelEl.textContent = tableLabel;
+
+        let qty = 1;
+        function renderQty() { qtyEl.textContent = qty; minusBtn.disabled = qty <= 1; plusBtn.disabled = qty >= MAX_QTY; }
+        minusBtn.addEventListener('click', () => { if (qty > 1) { qty--; renderQty(); } });
+        plusBtn.addEventListener('click', () => { if (qty < MAX_QTY) { qty++; renderQty(); } });
+        renderQty();
+
+        // Prevent double-submit
+        let sending = false;
+
+        submitBtn.addEventListener('click', async () => {
+            warn.style.display = 'none';
+            if (!table) { warn.textContent = 'Geen tafelnummer in QR-link. Vraag de bediening.'; warn.style.display = 'block'; return; }
+            if (sending) return; sending = true; submitBtn.disabled = true; submitBtn.textContent = 'Versturen…';
+
+            const id = uid();
+            const payload = {
+                id,
+                type: 'PURCHASE_ORDER',
+                status: 'PLACED',
+                deliveryType: 'TABLE_ORDER',
+                tableNumber: tableLabel,
+                createdDate: new Date().toISOString(),
+                items: [{ productName: PRODUCT_NAME, quantity: qty, price: 0, totalPrice: 0 }],
+                cost: 0
+            };
+
+            try {
+                const res = await fetch(WEBHOOK_URL, {
+                    method: 'POST', headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('Niet gelukt: ' + res.status);
+
+                // Success → show confirm
+                formCard.hidden = true;
+                confirmTable.textContent = tableLabel;
+                orderIdEl.textContent = id;
+                confirmCard.hidden = false;
+            } catch (err) {
+                warn.textContent = 'Kon de bestelling niet versturen. Controleer verbinding en probeer opnieuw.';
+                warn.style.display = 'block';
+                console.error(err);
+            } finally {
+                sending = false; submitBtn.disabled = false; submitBtn.textContent = 'Bevestig bestelling';
+            }
+        });
+
+        document.getElementById('newOrder').addEventListener('click', () => {
+            // Reset for another order (same table)
+            qty = 1; renderQty(); confirmCard.hidden = true; formCard.hidden = false; warn.style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>

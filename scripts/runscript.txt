@@ -1,0 +1,5 @@
+node scripts/create-qr.mjs \
+  --domain https://robostaffer-qr.fly.dev/ \
+  --prefix "Tafel " \
+  --range 11-12 \
+  --out ./qrs
